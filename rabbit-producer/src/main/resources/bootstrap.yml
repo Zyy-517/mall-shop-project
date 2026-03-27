@@ -1,0 +1,22 @@
+# yaml
+server:
+  port: 10001 # 端口要区分
+
+spring:
+  application:
+    name: rabbit-producer # 服务名称，每个服务的名称要区分
+  cloud:
+    nacos:
+      config:
+        server-addr: 192.168.202.77:8848
+        file-extension: yaml # 配置文件的后缀名
+        shared-configs: all-service.yaml
+  profiles:
+    active: dev
+    # 先加载 bootstrap.yml -> shop-user.yaml -> shop-user-dev.yaml
+  rabbitmq:
+    host: 192.168.202.77
+    port: 5672
+    username: rabbitmq
+    password: rabbitmq
+    virtual-host: /mdmall

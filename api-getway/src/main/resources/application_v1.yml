@@ -1,0 +1,41 @@
+# 设定网关服务的端口为 700x, 依次位 7001,7002,7003
+server:
+  port: 7001
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: route-product
+          uri: http://127.0.0.1:8071 # 指向商品服务
+          order: 1
+          predicates: # 配置谓词规则
+            - Path=/shop-product/**, /shop-stock/**
+          filters: # 配置过滤器
+            - StripPrefix=1
+        # 权限服务的路由
+        - id: route-user
+          uri: http://127.0.0.1:8061 # 指向商品服务
+          order: 1
+          predicates: # 配置谓词规则
+            - Path=/shop-user/**
+          filters: # 配置过滤器
+            - StripPrefix=1
+        # 订单服务的路由
+        - id: route-order
+          uri: http://127.0.0.1:8081 # 指向商品服务
+          order: 1
+          predicates: # 配置谓词规则
+            - Path=/shop-order/**
+          filters: # 配置过滤器
+            - StripPrefix=1
+        # 营销服务的路由
+        - id: route-sale
+          uri: http://127.0.0.1:8091 # 指向商品服务
+          order: 1
+          predicates: # 配置谓词规则
+            - Path=/shop-sale/**
+          filters: # 配置过滤器
+            - StripPrefix=1

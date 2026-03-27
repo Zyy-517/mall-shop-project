@@ -1,0 +1,47 @@
+# 设定网关服务的端口为 700x, 依次位 7001,7002,7003
+server:
+  port: 7001
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.202.77:8848
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+      routes:
+        - id: route-product
+          uri: lb://shop-product # 指向商品服务
+          order: 1
+          predicates: # 配置谓词规则
+            - Path=/product/**, /shop-stock/**
+          filters: # 配置过滤器
+            - StripPrefix=1
+
+        - id: route-user
+          uri: lb://shop-user # 指向商品服务
+          order: 1
+          predicates: # 配置谓词规则
+            - Path=/shop-user/**
+          filters: # 配置过滤器
+            - StripPrefix=1
+
+        - id: route-order
+          uri: lb://shop-order # 指向商品服务
+          order: 1
+          predicates: # 配置谓词规则
+            - Path=/shop-order/**
+          filters: # 配置过滤器
+            - StripPrefix=1
+
+        - id: route-sale
+          uri: lb://shop-sale # 指向商品服务
+          order: 1
+          predicates: # 配置谓词规则
+            - Path=/shop-sale/**
+          filters: # 配置过滤器
+            - StripPrefix=1
